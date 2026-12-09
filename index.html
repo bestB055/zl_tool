@@ -4,18 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>拆词加词助手</title>
-    <link rel="stylesheet" href="recent-updates.css?v=20260727-1">
+    <link rel="stylesheet" href="page-shell.css?v=20261209-1">
+    <link rel="stylesheet" href="recent-updates.css?v=20261209-1">
     <script src="recent-updates.js?v=20260724-2" defer></script>
-    <link rel="stylesheet" href="index.css?v=20260922-2">
+    <link rel="stylesheet" href="index.css?v=20261209-1">
 </head>
 <body>
     <div class="container">
-        <button class="recent-updates-button" type="button" title="查看最近更新说明">最近更新</button>
-        <div class="tool-header">
-            <a class="home-link" href="home.html">← 返回带班首页</a>
-            <h1>拆词加词助手</h1>
-            <p class="tool-subtitle">用于快速组合拆词、单独补充词组，并在导出前集中确认和调整结果。</p>
-        </div>
+        <header class="page-header">
+            <div class="page-header-main">
+                <a class="back-link" href="home.html">← 返回首页</a>
+                <h1 class="page-title">拆词加词助手</h1>
+                <!-- <p class="page-desc">拆词组合、补词与导出前的集中确认。</p> -->
+            </div>
+            <div class="page-header-actions">
+                <button class="recent-updates-button" type="button" title="查看最近更新说明">最近更新</button>
+            </div>
+        </header>
         <div class="quick-rescan-panel">
             <input class="quick-rescan-input" id="quickRescanInput" type="text" placeholder="快捷回扫：输入GID或素材值,多个素材值可用逗号/空格/分号分隔">
             <div class="quick-rescan-actions">
@@ -36,7 +41,7 @@
             <div class="ai-generator-header">
                 <div>
                     <h2 class="ai-generator-title" id="aiGeneratorTitle">AI 联网拆词</h2>
-                    <p class="ai-generator-desc">输入新闻标题或正文，将检索近一个月相关内容，提取关键词及同近义扩展，供勾选后加入组合列或单独添加。</p>
+                    <!-- <p class="ai-generator-desc">输入新闻标题或正文，将检索近一个月相关内容，提取关键词及同近义扩展，供勾选后加入组合列或单独添加。</p> -->
                 </div>
             </div>
             <div class="ai-generator-grid">
@@ -52,7 +57,7 @@
             <div class="ai-generator-header">
                 <div>
                     <h2 class="ai-generator-title" id="aiCandidatesTitle">AI 关键词候选</h2>
-                    <p class="ai-generator-desc" id="candidateSummary">候选按主体、事件、地点、关键动作分类，并按证据与相关性分档。</p>
+                    <!-- <p class="ai-generator-desc" id="candidateSummary">候选按主体、事件、地点、关键动作分类，并按证据与相关性分档。</p> -->
                 </div>
             </div>
             <div id="candidateTiers"></div>
