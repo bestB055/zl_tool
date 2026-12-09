@@ -439,7 +439,7 @@
                     <li>⑥直播风险监测群记得处理。</li>
                     <li>⑦提示类内容记得贴到日常带班文档。</li>
                 </ol>
-                <p class="duty-note-date" id="todaySubtitle">今天是</p>
+                <p class="duty-note-date" id="">今天是</p>
             </div>
         </aside>
 
@@ -539,9 +539,6 @@
         const toast = document.getElementById('toast');
         const placeholders = document.querySelectorAll('[data-feature]');
         const todaySubtitle = document.getElementById('todaySubtitle');
-        const feedbackToggle = document.getElementById('feedbackToggle');
-        const feedbackPanel = document.getElementById('feedbackPanel');
-        const feedbackInput = document.getElementById('feedbackInput');
         const quickRescanInput = document.getElementById('quickRescanInput');
         const quickRescanManual = document.getElementById('quickRescanManual');
         const quickRescanAigc = document.getElementById('quickRescanAigc');
@@ -653,28 +650,6 @@
             });
         });
 
-        feedbackToggle.addEventListener('click', () => {
-            feedbackPanel.classList.toggle('show');
-            if (feedbackPanel.classList.contains('show')) {
-                feedbackInput.focus();
-            }
-        });
-
-        feedbackPanel.addEventListener('submit', (event) => {
-            event.preventDefault();
-            const content = feedbackInput.value.trim();
-            if (!content) {
-                showToast('请先填写反馈内容');
-                return;
-            }
-
-            const subject = encodeURIComponent('带班首页问题反馈');
-            const body = encodeURIComponent(`反馈内容：\n${content}\n\n页面：带班首页\n提交时间：${new Date().toLocaleString()}`);
-            window.location.href = `mailto:lixun.hmd@jiyunhudong.com?subject=${subject}&body=${body}`;
-            feedbackInput.value = '';
-            feedbackPanel.classList.remove('show');
-            showToast('已打开邮件客户端，请确认发送');
-        });
 
         renderToday();
     </script>
