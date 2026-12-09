@@ -3,39 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>自动排班 - 带班首页</title>
-    <link rel="stylesheet" href="recent-updates.css?v=20260727-1">
+    <title>自动排班</title>
+    <link rel="stylesheet" href="page-shell.css?v=20261209-1">
+    <link rel="stylesheet" href="recent-updates.css?v=20261209-1">
     <script src="recent-updates.js?v=20260724-2" defer></script>
-    <link rel="stylesheet" href="schedule.css?v=20260922-1">
+    <link rel="stylesheet" href="schedule.css?v=20261209-2">
 </head>
 <body>
     <main class="page">
-        <button class="recent-updates-button" type="button" title="查看最近更新说明">最近更新</button>
-        <div class="topbar">
-            <a class="back-link" href="home.html">返回带班首页</a>
-        </div>
-
-        <section class="hero">
-            <div>
-                <!-- <div class="eyebrow">可用功能 · 自动排班</div> -->
-                <h1>自动排班</h1>
-                <p class="hero-desc" id="rangeText">正在生成排班周期...</p>
+        <header class="page-header">
+            <div class="page-header-main">
+                <a class="back-link" href="home.html">← 返回首页</a>
+                <h1 class="page-title">自动排班</h1>
+                <p class="page-desc" id="rangeText">正在生成排班周期...</p>
             </div>
-            <div class="hero-actions">
+            <div class="page-header-actions">
                 <div class="toolbar">
                     <button class="btn primary" type="button" id="solveBtn">本地排班</button>
                     <button class="btn ghost" type="button" id="aiSolveBtn">AI 排班</button>
                     <a class="btn ghost ai-login-link" id="scheduleAiLoginLink" target="_blank" rel="noopener noreferrer" hidden>登录 AI 服务</a>
                     <button class="btn ghost" type="button" id="clearBtn">清空排班</button>
                 </div>
+                <button class="recent-updates-button" type="button" title="查看最近更新说明">最近更新</button>
             </div>
-        </section>
+        </header>
 
         <section class="panel staffing-panel">
             <div class="panel-header">
                 <div>
-                    <h2 class="panel-title">人力策略</h2>
-                    <p class="muted">设置每日最低在班人数；指定日期覆盖星期策略，星期策略覆盖默认值，空白字段自动继承。</p>
+                    <h2 class="panel-title title-with-help">
+                        <span>人力策略</span>
+                        <button class="help-tooltip" type="button" aria-label="人力策略说明" data-tooltip="设置每日最低在班人数；指定日期覆盖星期策略，星期策略覆盖默认值，空白字段自动继承。">?</button>
+                    </h2>
                 </div>
             </div>
             <div class="panel-body">
@@ -94,8 +93,10 @@
             <section class="panel">
                 <div class="panel-header">
                     <div>
-                        <h2 class="panel-title" id="calendarTitle">日历排班</h2>
-                        <p class="muted">点击已排班人员标签，可选择固定状态或删除该安排。</p>
+                        <h2 class="panel-title title-with-help">
+                            <span id="calendarTitle">日历排班</span>
+                            <button class="help-tooltip" type="button" aria-label="日历排班说明" data-tooltip="点击已排班人员标签，可选择固定状态或删除该安排。">?</button>
+                        </h2>
                     </div>
                     <div class="calendar-actions">
                         <button class="calendar-export-btn" type="button" id="exportScheduleTextBtn">导出</button>
@@ -113,8 +114,10 @@
             <section class="panel">
                 <div class="panel-header">
                     <div>
-                        <h2 class="panel-title">人员列表</h2>
-                        <p class="muted">点击人员卡片展开选择；点击班次后选择日期，会实时固定到日历和人员卡片中。</p>
+                        <h2 class="panel-title title-with-help">
+                            <span>人员列表</span>
+                            <button class="help-tooltip" type="button" aria-label="人员列表说明" data-tooltip="点击人员卡片展开选择；点击班次后选择日期，会实时固定到日历和人员卡片中。">?</button>
+                        </h2>
                     </div>
                 </div>
                 <div class="panel-body">
@@ -129,9 +132,11 @@
             <section class="panel">
                 <div class="panel-header">
                     <div>
-                        <h2 class="panel-title">候选排班</h2>
-                        <p class="muted">自动求解后最多展示 10 个候选方案。</p>
-                    <p class="ai-solve-status" id="aiSolveStatus" aria-live="polite"></p>
+                        <h2 class="panel-title title-with-help">
+                            <span>候选排班</span>
+                            <button class="help-tooltip" type="button" aria-label="候选排班说明" data-tooltip="自动求解后最多展示 10 个候选方案。">?</button>
+                        </h2>
+                        <p class="ai-solve-status" id="aiSolveStatus" aria-live="polite"></p>
                     </div>
                 </div>
                 <div class="panel-body">
@@ -151,8 +156,10 @@
         <div class="strategy-preview-page">
             <div class="strategy-preview-header">
                 <div>
-                    <h2 id="strategyPreviewTitle">策略预览</h2>
-                    <p>当前周期各日期最终生效的人力配置</p>
+                    <h2 class="title-with-help" id="strategyPreviewTitle">
+                        <span>策略预览</span>
+                        <button class="help-tooltip" type="button" aria-label="策略预览说明" data-tooltip="当前周期各日期最终生效的人力配置。">?</button>
+                    </h2>
                 </div>
                 <button class="strategy-preview-close" type="button" id="closeStrategyPreviewBtn" aria-label="关闭策略预览">×</button>
             </div>
