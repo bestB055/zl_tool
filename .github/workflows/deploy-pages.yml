@@ -9,11 +9,12 @@ on:
       - 'home.html'
       - 'index.html'
       - 'index.css'
+      - 'page-shell.css'
       - 'index.js'
       - 'schedule.html'
       - 'schedule.css'
       - 'schedule.js'
-      - 'web-tracker.html'
+      - 'tcser.html'
       - 'app-config.js'
       - 'recent-updates.css'
       - 'recent-updates.js'
@@ -48,7 +49,7 @@ jobs:
           DOUBAO_SEARCH_API_KEY: ${{ vars.DOUBAO_SEARCH_API_KEY }}
         run: |
           mkdir -p site
-          cp home.html index.html index.css index.js schedule.html schedule.css schedule.js web-tracker.html app-config.js recent-updates.css recent-updates.js recent-updates.md 排班提示.txt site/
+          cp home.html index.html index.css page-shell.css index.js schedule.html schedule.css schedule.js tcser.html app-config.js recent-updates.css recent-updates.js recent-updates.md 排班提示.txt site/
           python - <<'PY'
           import json
           import os
